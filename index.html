@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Moderna</title>
+    <!-- Importación de Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-900">
+
+    <!-- Barra de navegación (Navbar) responsive -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo a la izquierda -->
+            <a href="#" class="text-2xl font-bold tracking-tight text-white">
+                Mapache-Dv<span class="text-emerald-400">.</span>
+            </a>
+
+            <!-- Enlaces de navegación a la derecha (escritorio) -->
+            <ul class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <li><a href="#caracteristicas" class="hover:text-emerald-400 transition-colors">Características</a></li>
+                <li><a href="#servicios" class="hover:text-emerald-400 transition-colors">Servicios</a></li>
+                <li><a href="#contacto" class="hover:text-emerald-400 transition-colors">Contacto</a></li>
+            </ul>
+
+            <!-- Botón de menú hamburguesa para dispositivos móviles -->
+            <button id="menu-btn" aria-label="Abrir menú" class="md:hidden text-slate-300 hover:text-emerald-400 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Menú desplegable móvil (oculto por defecto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#caracteristicas" class="block py-2 text-sm font-medium text-slate-300 hover:text-emerald-400">Características</a>
+            <a href="#servicios" class="block py-2 text-sm font-medium text-slate-300 hover:text-emerald-400">Servicios</a>
+            <a href="#contacto" class="block py-2 text-sm font-medium text-slate-300 hover:text-emerald-400">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Sección Hero centrada -->
+    <main>
+        <section class="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl text-center space-y-8">
+                <!-- Título llamativo -->
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                   Sé el Creador de tu propio sueño<span class="text-emerald-400"> con esfuerzo y dedicación</span>
+                </h1>
+
+                <!-- Subtítulo breve -->
+                <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto">
+                    Una aventura directa hacia tu libertad financiera, con todo el desempeño e interés que puedes ofrecer
+                </p>
+
+                <!-- Botón de llamada a la acción (CTA) -->
+                <div class="pt-2">
+                    <a href="#caracteristicas" class="inline-block bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-8 py-3.5 rounded-lg shadow-lg shadow-emerald-500/20 transition-all duration-200 transform hover:-translate-y-0.5">
+                        Más información
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Sección de Características -->
+<section id="caracteristicas" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto">
+        <!-- Encabezado de sección centrado -->
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                Soluciones pensadas para <span class="text-emerald-400">rendir</span>
+            </h2>
+            <p class="text-slate-400 text-base sm:text-lg">
+                Tecnología de vanguardia y buenas prácticas en cada línea de código para impulsar tu presencia digital.
+            </p>
+        </div>
+
+        <!-- Cuadrícula responsive de 3 tarjetas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Tarjeta 1: Desarrollo a medida -->
+            <div class="bg-slate-800/40 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-8 transition-all duration-300">
+                <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center mb-6 text-emerald-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Desarrollo Web Moderno</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Múltiples interfaces que se adaptan a tu desarrollo desde la comodidad tanto de tu celular como desde tu computadora.
+                </p>
+            </div>
+
+            <!-- Tarjeta 2: Optimización y Rendimiento -->
+            <div class="bg-slate-800/40 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-8 transition-all duration-300">
+                <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center mb-6 text-emerald-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Alto Rendimiento y SEO</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Información optima que ayuda a que tu desempeño resalte de manera fluida y todo lo aprendido sea retenido en tu memoria.
+                </p>
+            </div>
+
+            <!-- Tarjeta 3: Soluciones Cloud y Seguridad -->
+            <div class="bg-slate-800/40 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-8 transition-all duration-300">
+                <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center mb-6 text-emerald-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Seguridad e Integración</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Conexión fluida con APIs, pasarelas de pago y servicios en la nube bajo estándares estrictos de protección de datos.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+    </main>
+
+    <!-- Script mínimo para alternar el menú móvil -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+<!-- Sección de Contacto -->
+<section id="contacto" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
+    <div class="max-w-3xl mx-auto">
+        <!-- Encabezado de sección -->
+        <div class="text-center mb-12 space-y-3">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                Hablemos de tu <span class="text-emerald-400">proyecto</span>
+            </h2>
+            <p class="text-slate-400 text-base sm:text-lg">
+                Cuéntame qué necesitas y te responderé lo antes posible.
+            </p>
+        </div>
+
+        <!-- Formulario simple -->
+        <form action="#" method="POST" class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 sm:p-10 space-y-6">
+            <div>
+                <label for="nombre" class="block text-sm font-medium text-slate-300 mb-2">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre"
+                    class="w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors">
+            </div>
+
+            <div>
+                <label for="correo" class="block text-sm font-medium text-slate-300 mb-2">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" required placeholder="tu@correo.com"
+                    class="w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors">
+            </div>
+
+            <div>
+                <label for="mensaje" class="block text-sm font-medium text-slate-300 mb-2">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Describe tu idea o consulta..."
+                    class="w-full px-4 py-3 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors resize-y"></textarea>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-3.5 px-6 rounded-lg shadow-lg shadow-emerald-500/20 transition-all duration-200 cursor-pointer">
+                Enviar mensaje
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer minimalista -->
+<footer class="border-t border-slate-800 bg-slate-900 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+        <p>&copy; 2026 <span class="text-slate-200 font-medium">Mapache-Dv</span>. Todos los derechos reservados.</p>
+        <p class="text-xs text-slate-500">Hecho con <span class="text-emerald-400">Tailwind CSS</span></p>
+    </div>
+</footer>
+</body>
+</html>
