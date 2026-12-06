@@ -39,3 +39,83 @@ formulario.addEventListener('submit', (evento) => {
   // Restablece y limpia todos los campos del formulario.
   formulario.reset();
 });
+// Control del menú desplegable móvil y cierre automático al seleccionar un enlace
+const menuToggleBtn = document.getElementById('menu-toggle');
+const mobileMenuEl = document.getElementById('mobile-menu');
+const iconHamburger = document.getElementById('icon-hamburger');
+const iconClose = document.getElementById('icon-close');
+const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+if (menuToggleBtn && mobileMenuEl) {
+    const actualizarEstadoMenu = (estaAbierto) => {
+        mobileMenuEl.classList.toggle('hidden', !estaAbierto);
+        menuToggleBtn.setAttribute('aria-expanded', String(estaAbierto));
+        iconHamburger?.classList.toggle('hidden', estaAbierto);
+        iconClose?.classList.toggle('hidden', !estaAbierto);
+    };
+
+    menuToggleBtn.addEventListener('click', () => {
+        const estaOculto = mobileMenuEl.classList.contains('hidden');
+        actualizarEstadoMenu(estaOculto);
+    });
+
+    mobileNavLinks.forEach((enlace) => {
+        enlace.addEventListener('click', () => {
+            actualizarEstadoMenu(false);
+        });
+    });
+}
+// 1) Modal "Más información" en el Hero
+const modalInfo = document.getElementById('modal-info');
+const cerrarModalInfoBtn = document.getElementById('cerrar-modal-info');
+const cerrarModalSecundarioBtn = document.getElementById('btn-cerrar-modal-secundario');
+const irAContactoModal = document.getElementById('ir-a-contacto-modal');
+
+// Busca el botón o enlace del Hero cuyo texto sea "Más información"
+const abrirModalBtn = Array.from(document.querySelectorAll('main a, main button, section a, section button'))
+    .find((el) => el.textContent.trim().toLowerCase() === 'más información');
+
+const abrirModal = (evento) => {
+    if (evento) evento.preventDefault();
+    if (!modalInfo) return;
+    modalInfo.classList.remove('hidden');
+    modalInfo.classList.add('flex');
+    document.body.classList.add('overflow-hidden');
+};
+
+const cerrarModal = () => {
+    if (!modalInfo) return;
+    modalInfo.classList.add('hidden');
+    modalInfo.classList.remove('flex');
+    document.body.classList.remove('overflow-hidden');
+};
+
+abrirModalBtn?.addEventListener('click', abrirModal);
+cerrarModalInfoBtn?.addEventListener('click', cerrarModal);
+cerrarModalSecundarioBtn?.addEventListener('click', cerrarModal);
+
+// Cerrar al hacer clic en el fondo oscuro semitransparente
+modalInfo?.addEventListener('click', (evento) => {
+    if (evento.target === modalInfo) {
+        cerrarModal();
+    }
+});
+
+// Cerrar con la tecla Escape
+document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && modalInfo && !modalInfo.classList.contains('hidden')) {
+        cerrarModal();
+    }
+});
+
+// 2) Scroll suave hacia #contacto desde el enlace de la modal y el botón flotante
+const desplazarAContacto = (evento) => {
+    const destino = document.getElementById('contacto');
+    if (!destino) return;
+    evento.preventDefault();
+    cerrarModal();
+    destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+irAContactoModal?.addEventListener('click', desplazarAContacto);
+document.getElementById('btn-flotante-contacto')?.addEventListener('click', desplazarAContacto);

@@ -9,37 +9,51 @@
 </head>
 <body class="bg-slate-900 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-900">
 
-    <!-- Barra de navegación (Navbar) responsive -->
-    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
-        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <!-- Logo a la izquierda -->
-            <a href="#" class="text-2xl font-bold tracking-tight text-white">
-                Mapache-Dv<span class="text-emerald-400">.</span>
-            </a>
+    <!-- Header responsivo moderno para Mapache-Dv -->
+<header id="site-header" class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-900/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <!-- Marca / Logo a la izquierda -->
+        <a href="#" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white flex items-center gap-1">
+            <span>Mapache-Dv</span>
+            <span class="text-emerald-400">.</span>
+        </a>
 
-            <!-- Enlaces de navegación a la derecha (escritorio) -->
-            <ul class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                <li><a href="#caracteristicas" class="hover:text-emerald-400 transition-colors">Características</a></li>
-                <li><a href="#servicios" class="hover:text-emerald-400 transition-colors">Servicios</a></li>
-                <li><a href="#contacto" class="hover:text-emerald-400 transition-colors">Contacto</a></li>
-            </ul>
-
-            <!-- Botón de menú hamburguesa para dispositivos móviles -->
-            <button id="menu-btn" aria-label="Abrir menú" class="md:hidden text-slate-300 hover:text-emerald-400 focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
+        <!-- Navegación horizontal en escritorio (md en adelante) -->
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+            <a href="#caracteristicas" class="nav-link hover:text-emerald-400 transition-colors">Características</a>
+            <a href="#servicios" class="nav-link hover:text-emerald-400 transition-colors">Servicios</a>
+            <a href="#contacto" class="nav-link hover:text-emerald-400 transition-colors">Contacto</a>
         </nav>
 
-        <!-- Menú desplegable móvil (oculto por defecto) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
-            <a href="#caracteristicas" class="block py-2 text-sm font-medium text-slate-300 hover:text-emerald-400">Características</a>
-            <a href="#servicios" class="block py-2 text-sm font-medium text-slate-300 hover:text-emerald-400">Servicios</a>
-            <a href="#contacto" class="block py-2 text-sm font-medium text-slate-300 hover:text-emerald-400">Contacto</a>
-        </div>
-    </header>
+        <!-- Botón hamburguesa a la derecha en pantallas pequeñas -->
+        <button id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Alternar menú de navegación"
+            class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-emerald-400 hover:bg-slate-800/70 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 transition-colors cursor-pointer">
+            <!-- Ícono hamburguesa -->
+            <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <!-- Ícono cerrar (X) -->
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
 
+    <!-- Menú desplegable para pantallas pequeñas -->
+    <nav id="mobile-menu" aria-label="Navegación móvil" class="hidden md:hidden border-t border-slate-800 bg-slate-900/95">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col space-y-2 text-sm font-medium text-slate-300">
+            <a href="#caracteristicas" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400 transition-colors">
+                Características
+            </a>
+            <a href="#servicios" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400 transition-colors">
+                Servicios
+            </a>
+            <a href="#contacto" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-800/60 hover:text-emerald-400 transition-colors">
+                Contacto
+            </a>
+        </div>
+    </nav>
+</header>
     <!-- Sección Hero centrada -->
     <main>
         <section class="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 sm:px-6 lg:px-8">
@@ -169,6 +183,89 @@
         <p class="text-xs text-slate-500">Hecho con <span class="text-emerald-400">Tailwind CSS</span></p>
     </div>
 </footer>
+<!-- Ventana modal centrada: Cómo trabajo en Mapache-Dv -->
+<div id="modal-info" role="dialog" aria-modal="true" aria-labelledby="modal-info-titulo"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div id="modal-info-panel"
+        class="relative w-full max-w-xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl shadow-black/60 p-6 sm:p-8 text-slate-100">
+        <!-- Encabezado de la modal -->
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Mapache-Dv · Metodología</span>
+                <h2 id="modal-info-titulo" class="text-2xl font-extrabold text-white mt-1">
+                    Cómo trabajo en cada proyecto
+                </h2>
+            </div>
+            <button id="cerrar-modal-info" type="button" aria-label="Cerrar ventana modal"
+                class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Pilares de trabajo -->
+        <div class="my-6 space-y-4">
+            <div class="flex gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                <div class="w-10 h-10 shrink-0 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">
+                    01
+                </div>
+                <div>
+                    <h3 class="font-bold text-white">Desarrollo web rápido</h3>
+                    <p class="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                        Iteraciones ágiles, código limpio y entregas enfocadas en lanzar tu sitio o aplicación sin demoras innecesarias.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                <div class="w-10 h-10 shrink-0 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">
+                    02
+                </div>
+                <div>
+                    <h3 class="font-bold text-white">Diseño responsivo</h3>
+                    <p class="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                        Interfaces adaptadas con precisión a móviles, tablets y pantallas grandes manteniendo jerarquía visual y legibilidad.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                <div class="w-10 h-10 shrink-0 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold">
+                    03
+                </div>
+                <div>
+                    <h3 class="font-bold text-white">Soporte continuo</h3>
+                    <p class="text-sm text-slate-400 mt-0.5 leading-relaxed">
+                       Un soporte activo semi-automatizado con actualizaciones semi-constantes que implican el trabajo de nuestros Devs y la IA.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones de la modal -->
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-4 border-t border-slate-800">
+            <button id="btn-cerrar-modal-secundario" type="button"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white font-medium text-sm transition-colors cursor-pointer">
+                Cerrar
+            </button>
+            <a id="ir-a-contacto-modal" href="#contacto"
+                class="w-full sm:w-auto text-center px-6 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/20 transition-all">
+                Ir a contacto
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Botón flotante fijo hacia #contacto -->
+<a id="btn-flotante-contacto" href="#contacto" aria-label="Ir a contacto" title="Ir a contacto"
+    class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/30 flex items-center justify-center transition-all duration-200 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-emerald-300">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z">
+        </path>
+    </svg>
+</a>
 <script src="script.js"></script>
 </body>
 </html>
